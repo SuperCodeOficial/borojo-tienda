@@ -1,26 +1,50 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Identidad de Borojó.
+ * Contraste comprobado (WCAG AA) sobre crema #fff7ed:
+ *   borojo-900 10,9:1 · borojo-600 5,8:1 · naranja-700 4,9:1 · naranja-800 6,9:1
+ * naranja-500 (#f97316) NO llega a 3:1 sobre crema ni blanco: úsalo solo como
+ * decoración o como fondo con texto borojo-950 (6,7:1).
+ */
+@theme {
+  --color-crema: #fff7ed;
+  --color-superficie: #ffffff;
+
+  --color-borojo-950: #1c0f0a;
+  --color-borojo-900: #5b2c1a;
+  --color-borojo-600: #7c5a4a;
+
+  --color-naranja-100: #ffedd5;
+  --color-naranja-200: #fed7aa;
+  --color-naranja-500: #f97316;
+  --color-naranja-700: #c2410c;
+  --color-naranja-800: #9a3412;
+
+  --color-exito: #15803d;
+  --color-peligro: #b91c1c;
 }
 
+/* Las fuentes vienen de next/font como variables CSS en <html>. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-nunito-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-titulo: var(--font-fraunces), ui-serif, Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-padding-top: 9rem;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    background-color: var(--color-crema);
+    color: var(--color-borojo-900);
+  }
+
+  /* Foco visible en todo: naranja-700 tiene 4,9:1 sobre crema. */
+  :focus-visible {
+    outline: 3px solid var(--color-naranja-700);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
 }
