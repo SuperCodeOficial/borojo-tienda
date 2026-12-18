@@ -1,8 +1,12 @@
 import Image from "next/image";
+import Link from "next/link";
+import { BotonAgregarRapido } from "@/componentes/carrito/BotonAgregarRapido";
 import { Estrellas } from "@/componentes/ui/Estrellas";
 import { Precio } from "@/componentes/ui/Precio";
 import type { Producto } from "@/lib/datos/esquemas";
+import { aProductoCarrito } from "@/lib/carrito/calculos";
 import { descuentoVisible, precioAnterior } from "@/lib/catalogo/filtrar";
+import { rutaProducto } from "@/lib/catalogo/parametros";
 import { nombreCategoria } from "@/lib/categorias";
 import { formatearPrecio } from "@/lib/formato";
 
@@ -21,7 +25,7 @@ export function TarjetaProducto({
   const descuento = descuentoVisible(producto);
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-naranja-200 bg-superficie shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-naranja-200 bg-superficie shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-naranja-700 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <div className="relative aspect-square overflow-hidden bg-naranja-100/50">
         {/* alt vacío: el nombre del producto ya está en el título de la tarjeta. */}
         <Image
@@ -55,7 +59,15 @@ export function TarjetaProducto({
         <p className="text-xs font-semibold tracking-wide text-borojo-600 uppercase">
           {nombreCategoria(producto.categoria)}
         </p>
-        <h3 className="line-clamp-2 leading-snug font-semibold">{producto.nombre}</h3>
+        <h3 className="line-clamp-2 leading-snug font-semibold">
+          {/* El enlace cubre toda la tarjeta con ::after; el botón «Agregar» queda por encima. */}
+          <Link
+            href={rutaProducto(producto.slug)}
+            className="after:absolute after:inset-0 hover:text-naranja-700 focus-visible:outline-none"
+          >
+            {producto.nombre}
+          </Link>
+        </h3>
         <p className="text-sm text-borojo-600">{producto.presentacion}</p>
 
         <div className="mt-auto flex items-end justify-between gap-2 pt-3">
@@ -70,6 +82,7 @@ export function TarjetaProducto({
           </div>
           <Estrellas valor={producto.valoracion} />
         </div>
+        <BotonAgregarRapido producto={aProductoCarrito(producto)} />
       </div>
     </article>
   );

@@ -32,6 +32,12 @@ const PREGUNTAS = [
       "El pago de esta tienda es simulado: el formulario valida los datos pero no cobra nada ni guarda información. Nunca escribas datos reales de tarjetas.",
   },
   {
+    id: "privacidad",
+    pregunta: "¿Qué pasa con mi carrito y mis datos de envío?",
+    respuesta:
+      "Se guardan solo en este navegador (localStorage), para que no se pierdan al recargar la página. No se envían a ningún servidor. Como es una demostración, usa datos de prueba.",
+  },
+  {
     id: "datos",
     pregunta: "¿De dónde salen los productos?",
     respuesta:

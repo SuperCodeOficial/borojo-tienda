@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Nunito_Sans } from "next/font/google";
+import { HidratarTiendas } from "@/componentes/carrito/HidratarTiendas";
 import { AvisoDemo } from "@/componentes/diseno/AvisoDemo";
 import { Encabezado } from "@/componentes/diseno/Encabezado";
 import { PiePagina } from "@/componentes/diseno/PiePagina";
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Saltar al contenido
         </a>
+        <HidratarTiendas />
         <AvisoDemo />
         <Encabezado />
         <main id="contenido" className="flex-1">

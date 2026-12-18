@@ -121,3 +121,27 @@ export const IconoEtiqueta = (p: P) => (
     <circle cx="7.5" cy="8.5" r="1.3" />
   </Icono>
 );
+
+export const IconoMas = (p: P) => (
+  <Icono {...p}>
+    <path d="M12 5v14M5 12h14" />
+  </Icono>
+);
+
+export const IconoMenos = (p: P) => (
+  <Icono {...p}>
+    <path d="M5 12h14" />
+  </Icono>
+);
+
+export const IconoBasura = (p: P) => (
+  <Icono {...p}>
+    <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" />
+  </Icono>
+);
+
+export const IconoCheck = (p: P) => (
+  <Icono {...p}>
+    <path d="m5 12.5 4.5 4.5L19 7.5" />
+  </Icono>
+);
