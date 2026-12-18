@@ -3,9 +3,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useId, type ReactNode } from "react";
-import { useForm, useWatch, type FieldError } from "react-hook-form";
-import { botonPrimario, campo, etiqueta } from "@/componentes/ui/clases";
+import { useForm, useWatch } from "react-hook-form";
+import { Campo } from "@/componentes/ui/Campo";
+import { botonPrimario } from "@/componentes/ui/clases";
 import { EstadoVacio } from "@/componentes/ui/EstadoVacio";
 import {
   calcularSubtotal,
@@ -210,59 +210,5 @@ function FormularioEnvio({ guardados }: { guardados: DatosEnvio | null }) {
         </Link>
       </ResumenPedido>
     </form>
-  );
-}
-
-interface PropsControl {
-  id: string;
-  className: string;
-  "aria-invalid": boolean;
-  "aria-describedby": string | undefined;
-}
-
-/** Etiqueta + control + ayuda + error, con los atributos de accesibilidad conectados. */
-function Campo({
-  nombre,
-  texto,
-  ayuda,
-  opcional = false,
-  error,
-  children,
-}: {
-  nombre: string;
-  texto: string;
-  ayuda?: string;
-  opcional?: boolean;
-  error?: FieldError;
-  children: (props: PropsControl) => ReactNode;
-}) {
-  const base = useId();
-  const id = `${base}-${nombre}`;
-  const idAyuda = ayuda ? `${id}-ayuda` : undefined;
-  const idError = error ? `${id}-error` : undefined;
-  const descritoPor = [idAyuda, idError].filter(Boolean).join(" ") || undefined;
-
-  return (
-    <div>
-      <label htmlFor={id} className={etiqueta}>
-        {texto} {opcional && <span className="font-normal text-borojo-600">(opcional)</span>}
-      </label>
-      {children({
-        id,
-        className: `${campo} ${error ? "border-peligro ring-1 ring-peligro" : ""}`,
-        "aria-invalid": Boolean(error),
-        "aria-describedby": descritoPor,
-      })}
-      {ayuda && (
-        <p id={idAyuda} className="mt-1 text-xs text-borojo-600">
-          {ayuda}
-        </p>
-      )}
-      {error && (
-        <p id={idError} className="mt-1 text-sm font-semibold text-peligro">
-          {error.message}
-        </p>
-      )}
-    </div>
   );
 }

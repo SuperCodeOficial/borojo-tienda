@@ -133,12 +133,9 @@ export function RevisionPedido() {
       </div>
 
       <ResumenPedido totales={totales} metodo={datos.metodo}>
-        <button type="button" disabled className={`${botonPrimario} w-full py-3`}>
+        <Link href="/pedido/pago" className={`${botonPrimario} w-full py-3`}>
           Continuar al pago
-        </button>
-        <p className="text-center text-xs text-borojo-600">
-          El pago simulado es la siguiente fase del proyecto.
-        </p>
+        </Link>
       </ResumenPedido>
     </div>
   );
