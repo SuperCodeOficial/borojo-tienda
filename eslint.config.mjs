@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Configuración y hooks de Claude Code: no son código de la app
+    ".claude/**",
   ]),
 ]);
 

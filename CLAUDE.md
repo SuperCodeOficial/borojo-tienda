@@ -1,0 +1,41 @@
+# Proyecto: Borojó · tienda
+
+Tienda en línea ficticia, **solo frontend**, para el portafolio de desarrollador frontend de Maximino Rentería.
+Debe demostrar lo que piden las pruebas técnicas: catálogo, búsqueda, filtros, detalle, carrito persistente y pago simulado.
+Es el «Proyecto 1» del perfil frontend en `../Portafolio-multirrol` (ver su `src/data/base.ts`).
+
+@AGENTS.md
+
+## Identidad
+- Nombre: **Borojó** (fruta del Chocó). Lema: «Lo bueno, con sabor a Pacífico».
+- Colores: café borojó `#5b2c1a`, naranja `#f97316`, crema `#fff7ed`. Tono cálido y cercano.
+- Marca ficticia: nada de logos ni nombres de empresas reales. Antes de publicar, confirmar que no exista una tienda real con ese nombre.
+
+## Stack
+- Next.js 16 (App Router, Turbopack) + React 19 + TypeScript + Tailwind CSS 4. ESLint con eslint-config-next.
+- Datos: API pública **DummyJSON** (`https://dummyjson.com/products`: categorías, búsqueda, paginación). Sin backend propio.
+- Por agregar cuando toque: Zustand (carrito), React Hook Form + Zod (pago simulado), Vitest + Testing Library (pruebas).
+
+## Comandos
+- Desarrollo: `npm run dev -- -p 3200` (el portafolio usa el 3000 y el panel-admin el 3300)
+- Tipos: `npx tsc --noEmit`
+- Lint: `npm run lint`
+- Producción: `npm run build`
+
+## Fases
+1. Catálogo: listado, búsqueda, filtros por categoría y precio, paginación (filtros en la URL).
+2. Detalle del producto.
+3. Carrito persistente (localStorage) con resumen.
+4. Pago simulado con validación (sin datos reales: es una demo).
+5. Pruebas, accesibilidad y Lighthouse (meta: 95+ en todo).
+6. README con capturas, publicación en Vercel y alta en el portafolio.
+
+## Convenciones
+- Código, interfaz, comentarios y commits en español.
+- Estados de carga, vacío y error en cada pantalla que consulta la API.
+- Accesible: navegación con teclado, contraste AA, textos alternativos.
+- El pago es simulado: nunca pedir ni guardar datos de tarjeta reales. Mostrar un aviso de «demo».
+
+## Antes de terminar una tarea
+1. Ejecuta `npx tsc --noEmit`, `npm run lint` y `npm run build`, sin errores.
+2. Resume qué cambiaste, por qué y qué quedó pendiente.

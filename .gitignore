@@ -39,3 +39,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# editores y sistema operativo
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+*.log
+
+# Claude Code: se sube la configuración compartida del proyecto
+# (.claude/settings.json y hooks), no la personal ni las plantillas de ejemplo.
+.claude/settings.local.json
+.claude/skills/ejemplo-skill/
