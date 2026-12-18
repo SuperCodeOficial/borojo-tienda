@@ -3,16 +3,16 @@ import Link from "next/link";
 import { RejillaProductos } from "@/componentes/catalogo/RejillaProductos";
 import { CreditoFoto } from "@/componentes/ui/CreditoFoto";
 import { botonPrimario } from "@/componentes/ui/clases";
-import { obtenerProductos } from "@/lib/api/dummyjson";
-import { CATEGORIAS_DESTACADAS } from "@/lib/categorias";
+import { obtenerProductos } from "@/lib/datos/productos";
+import { CATEGORIAS } from "@/lib/categorias";
 import { fotoPorCategoria, mejoresOfertas, mejorValorados } from "@/lib/catalogo/filtrar";
 import { crearUrlCatalogo } from "@/lib/catalogo/parametros";
 import { FOTOS } from "@/lib/fotos";
 import { EncabezadoSeccion } from "./EncabezadoSeccion";
 
 /**
- * Secciones de la portada que usan productos de la API.
- * `obtenerProductos` está en caché, así que esto se genera al compilar
+ * Secciones de la portada que usan los productos de la tienda.
+ * Los productos salen de un JSON del repositorio, así que esto se genera al compilar
  * y la portada sigue siendo estática.
  */
 export async function SeccionesTienda() {
@@ -27,8 +27,8 @@ export async function SeccionesTienda() {
           titulo="Compra por categoría"
           enlace={{ texto: "Ver todas", href: "/productos" }}
         />
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-          {CATEGORIAS_DESTACADAS.map((categoria) => {
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+          {CATEGORIAS.map((categoria) => {
             const foto = fotos.get(categoria.slug);
             return (
               <li key={categoria.slug}>
@@ -43,7 +43,7 @@ export async function SeccionesTienda() {
                         alt=""
                         fill
                         sizes="(min-width: 1024px) 140px, (min-width: 640px) 25vw, 50vw"
-                        className="object-contain p-3 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none"
+                        className="object-cover transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none"
                       />
                     )}
                   </span>

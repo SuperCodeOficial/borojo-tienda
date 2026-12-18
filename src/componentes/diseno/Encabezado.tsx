@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { IconoAyuda, IconoCarrito } from "@/componentes/ui/iconos";
 import { ENLACES_PRINCIPALES } from "@/lib/navegacion";
+import { ENVIO_GRATIS_DESDE, formatearPrecio } from "@/lib/formato";
 import { BuscadorEncabezado } from "./BuscadorEncabezado";
 import { Logo } from "./Logo";
 import { MenuCategorias } from "./MenuCategorias";
@@ -65,7 +66,7 @@ export function Encabezado() {
             ))}
           </ul>
           <p className="ml-auto flex items-center text-sm text-naranja-200">
-            Envío gratis desde US$ 50
+            Envío gratis desde {formatearPrecio(ENVIO_GRATIS_DESDE)}
           </p>
         </div>
       </nav>

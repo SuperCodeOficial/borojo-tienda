@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CreditoFoto } from "@/componentes/ui/CreditoFoto";
 import { botonPrimario } from "@/componentes/ui/clases";
+import { ENVIO_GRATIS_DESDE, formatearPrecio } from "@/lib/formato";
 import { FOTOS } from "@/lib/fotos";
 
 export const metadata: Metadata = {
@@ -16,7 +17,7 @@ const PREGUNTAS = [
     id: "envios",
     pregunta: "¿Cuánto cuesta el envío y cuánto tarda?",
     respuesta:
-      "El envío es gratis en compras desde US$ 50. En capitales llega en 2 a 4 días hábiles y en el resto del país, en 5 a 8. Recuerda que esta tienda es una demostración: no se envía nada.",
+      `El envío es gratis en compras desde ${formatearPrecio(ENVIO_GRATIS_DESDE)}. En capitales llega en 2 a 4 días hábiles y en el resto del país, en 5 a 8. Recuerda que esta tienda es una demostración: no se envía nada.`,
   },
   {
     id: "devoluciones",
@@ -34,7 +35,7 @@ const PREGUNTAS = [
     id: "datos",
     pregunta: "¿De dónde salen los productos?",
     respuesta:
-      "De DummyJSON, una API pública de productos de prueba. Por eso los nombres de los productos están en inglés y algunas marcas son reales: Borojó no las vende ni las representa.",
+      "Son inventados para esta demostración: nombres, precios, opiniones y existencias son ficticios, y las imágenes son ilustraciones provisionales. Se inspiran en frutas y productos reales del Pacífico colombiano, pero Borojó no vende nada.",
   },
 ];
 
@@ -76,7 +77,7 @@ export default function Nosotros() {
               identidad: cálida, cercana y orgullosa de su tierra.
             </p>
             <p>
-              Reunimos mercado, belleza, hogar y tecnología en un solo lugar, con
+              Reunimos frutas, pulpas, dulces y cosmética natural del Chocó en un solo lugar, con
               precios claros y un servicio que trata a cada cliente como a un vecino.
             </p>
             <p className="rounded-2xl border border-naranja-200 bg-superficie p-4 text-base">

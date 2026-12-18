@@ -1,7 +1,8 @@
 import { IconoCamion, IconoDevolucion, IconoEscudo, IconoHoja } from "@/componentes/ui/iconos";
+import { ENVIO_GRATIS_DESDE, formatearPrecio } from "@/lib/formato";
 
 const BENEFICIOS = [
-  { Icono: IconoCamion, titulo: "Envío gratis", texto: "En compras desde US$ 50" },
+  { Icono: IconoCamion, titulo: "Envío gratis", texto: `En compras desde ${formatearPrecio(ENVIO_GRATIS_DESDE)}` },
   { Icono: IconoDevolucion, titulo: "Devoluciones fáciles", texto: "Tienes 30 días para cambiar" },
   { Icono: IconoEscudo, titulo: "Pago protegido", texto: "Pago simulado: es una demo" },
   { Icono: IconoHoja, titulo: "Hecho con raíz", texto: "Inspirado en el Chocó" },

@@ -15,7 +15,7 @@ export function BuscadorEncabezado({ id, className = "" }: { id: string; classNa
         type="search"
         required
         maxLength={80}
-        placeholder="Busca celulares, perfumes, mercado…"
+        placeholder="Busca borojó, pulpas, miel, jabones…"
         className="w-full rounded-full border border-borojo-600 bg-superficie py-2.5 pr-14 pl-5 text-base placeholder:text-borojo-600"
       />
       <button

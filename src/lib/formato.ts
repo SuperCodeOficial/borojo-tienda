@@ -1,8 +1,8 @@
-/** Los precios de DummyJSON vienen en dólares; se muestran con formato colombiano. */
+/** Precios en pesos colombianos, sin decimales: «$ 14.900». */
 const formatoPrecio = new Intl.NumberFormat("es-CO", {
   style: "currency",
-  currency: "USD",
-  minimumFractionDigits: 2,
+  currency: "COP",
+  maximumFractionDigits: 0,
 });
 
 const formatoDecimal = new Intl.NumberFormat("es-CO", {
@@ -16,3 +16,6 @@ export function formatearPrecio(valor: number): string {
 export function formatearDecimal(valor: number): string {
   return formatoDecimal.format(valor);
 }
+
+/** Pedido mínimo para el envío gratis (pesos colombianos). */
+export const ENVIO_GRATIS_DESDE = 150_000;

@@ -5,32 +5,39 @@ import { SeccionesCargando } from "@/componentes/inicio/SeccionesCargando";
 import { SeccionesTienda } from "@/componentes/inicio/SeccionesTienda";
 import { SliderPacifico, type Diapositiva } from "@/componentes/inicio/SliderPacifico";
 import { crearUrlCatalogo } from "@/lib/catalogo/parametros";
+import { ENVIO_GRATIS_DESDE, formatearPrecio } from "@/lib/formato";
 import { FOTOS } from "@/lib/fotos";
 
 const DIAPOSITIVAS: Diapositiva[] = [
   {
     foto: FOTOS.quibdo,
     titulo: "Lo bueno, con sabor a Pacífico",
-    texto: "Mercado, belleza, hogar y tecnología desde Quibdó para toda Colombia.",
+    texto: "Borojó, frutas y productos naturales del Chocó, de Quibdó para toda Colombia.",
     accion: { texto: "Explorar la tienda", href: "/productos" },
   },
   {
     foto: FOTOS.playaJuna,
     titulo: "Ofertas que refrescan",
-    texto: "Hasta 20 % de descuento en productos seleccionados esta semana.",
+    texto: "Hasta 25 % de descuento en pulpas, dulces y cosmética natural.",
     accion: { texto: "Ver ofertas", href: crearUrlCatalogo({ orden: "descuento" }) },
   },
   {
     foto: FOTOS.rioAtrato,
-    titulo: "Tu mercado, sin salir de casa",
-    texto: "Frutas, despensa y lo de todos los días, con envío gratis desde US$ 50.",
-    accion: { texto: "Ir al mercado", href: crearUrlCatalogo({ categoria: "groceries" }) },
+    titulo: "Pulpas y jugos del Atrato",
+    texto: `Borojó, chontaduro, arazá y naidí, con envío gratis desde ${formatearPrecio(ENVIO_GRATIS_DESDE)}.`,
+    accion: {
+      texto: "Ver pulpas y jugos",
+      href: crearUrlCatalogo({ categoria: "pulpas-y-jugos" }),
+    },
   },
   {
     foto: FOTOS.utria,
     titulo: "Cuidado natural para tu piel",
-    texto: "Belleza y cuidado personal con la frescura del manglar.",
-    accion: { texto: "Ver belleza", href: crearUrlCatalogo({ categoria: "skin-care" }) },
+    texto: "Jabones, aceites y cremas artesanales con coco, cacao y miel de la selva.",
+    accion: {
+      texto: "Ver cosmética natural",
+      href: crearUrlCatalogo({ categoria: "cosmetica-natural" }),
+    },
   },
 ];
 

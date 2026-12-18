@@ -1,4 +1,4 @@
-import type { Producto } from "@/lib/api/dummyjson";
+import type { Producto } from "@/lib/datos/esquemas";
 import { TarjetaProducto } from "./TarjetaProducto";
 
 export const clasesRejilla =

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Jugo de naidí (imagen provisional)">
+  <defs>
+    <radialGradient id="fondo" cx="50%" cy="40%" r="75%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e4dde5"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#fondo)"/>
+  <circle cx="400" cy="420" r="300" fill="#c9bbca" opacity=".5"/>
+  <ellipse cx="400" cy="655" rx="230" ry="26" fill="#5b2c1a" opacity=".12"/>
+  
+      <rect x="360" y="120" width="80" height="50" rx="8" fill="#351437"/>
+      <path d="M372 170 h56 v60 q90 40 90 140 v250 q0 40 -40 40 h-156 q-40 0 -40 -40 v-250 q0 -100 90 -140z" fill="#4c1d4f" stroke="#351437" stroke-width="6"/>
+      <path d="M318 330 v300" stroke="#ffffff" stroke-width="16" opacity=".18" stroke-linecap="round"/>
+      <rect x="295" y="410" width="210" height="180" rx="18" fill="#fff7ed"/><text x="400" y="493.3" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="30" fill="#5b2c1a">Jugo de</text><text x="400" y="527.8" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="30" fill="#5b2c1a">naidí</text>
+      <g><circle cx="400" cy="380" r="22" fill="#5b2c1a"/><path d="M400 358 q 11 -15.399999999999999 23.1 -12.100000000000001 q -6.6 13.2 -23.1 12.100000000000001z" fill="#4d7c0f"/><circle cx="392.3" cy="373.4" r="4.84" fill="#ffffff" opacity=".35"/></g>
+  <text x="400" y="772" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" letter-spacing="3" fill="#5b2c1a" opacity=".55">IMAGEN PROVISIONAL · BOROJÓ</text>
+</svg>

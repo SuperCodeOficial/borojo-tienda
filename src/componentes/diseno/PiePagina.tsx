@@ -8,9 +8,9 @@ const COLUMNAS = [
     enlaces: [
       { texto: "Ofertas", href: crearUrlCatalogo({ orden: "descuento" }) },
       { texto: "Mejor valorados", href: crearUrlCatalogo({ orden: "valoracion" }) },
-      { texto: "Mercado", href: crearUrlCatalogo({ categoria: "groceries" }) },
-      { texto: "Belleza", href: crearUrlCatalogo({ categoria: "beauty" }) },
-      { texto: "Tecnología", href: crearUrlCatalogo({ categoria: "smartphones" }) },
+      { texto: "Frutas del Pacífico", href: crearUrlCatalogo({ categoria: "frutas-del-pacifico" }) },
+      { texto: "Dulces y conservas", href: crearUrlCatalogo({ categoria: "dulces-y-conservas" }) },
+      { texto: "Regalos y kits", href: crearUrlCatalogo({ categoria: "regalos-y-kits" }) },
       { texto: "Todo el catálogo", href: "/productos" },
     ],
   },
@@ -74,11 +74,11 @@ export function PiePagina() {
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-sm text-naranja-100 sm:flex-row sm:justify-between sm:px-6">
           <p>© 2026 Borojó · Proyecto de portafolio de Maximino Rentería.</p>
           <p>
-            Datos de productos:{" "}
-            <a href="https://dummyjson.com" className="font-semibold underline underline-offset-2 hover:text-white">
-              DummyJSON
-            </a>
-            . Fotos: Wikimedia Commons.
+            Productos ficticios con imágenes provisionales.{" "}
+            <Link href="/nosotros#creditos" className="font-semibold underline underline-offset-2 hover:text-white">
+              Fotos del Pacífico
+            </Link>
+            : Wikimedia Commons.
           </p>
         </div>
       </div>

@@ -13,7 +13,8 @@ Es el «Proyecto 1» del perfil frontend en `../Portafolio-multirrol` (ver su `s
 
 ## Stack
 - Next.js 16 (App Router, Turbopack) + React 19 + TypeScript + Tailwind CSS 4. ESLint con eslint-config-next.
-- Datos: API pública **DummyJSON** (`https://dummyjson.com/products`: categorías, búsqueda, paginación). Sin backend propio.
+- Datos: productos ficticios propios en `src/datos/*.json` (7 categorías, precios en COP), validados con Zod en `src/lib/datos/`. Las páginas llaman al repositorio (`obtenerProductos`, `obtenerProducto`) directamente; la API REST de solo lectura (`/api/productos`, `/api/productos/[id]`, `/api/categorias`) reutiliza esas funciones. Sin base de datos.
+- Imágenes de productos: SVG provisionales en `public/productos/`, generadas con `npm run imagenes` (`scripts/generar-imagenes-provisionales.mjs`). Al añadir un producto, agrega su estilo en ese script.
 - Por agregar cuando toque: Zustand (carrito), React Hook Form + Zod (pago simulado), Vitest + Testing Library (pruebas).
 
 ## Comandos

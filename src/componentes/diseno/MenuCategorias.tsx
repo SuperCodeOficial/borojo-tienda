@@ -61,7 +61,7 @@ export function MenuCategorias() {
         hidden={!abierto}
         className="absolute inset-x-0 top-full z-50 border-t-4 border-naranja-500 bg-superficie text-borojo-900 shadow-2xl"
       >
-        <div className="mx-auto grid max-w-7xl grid-cols-3 gap-x-8 gap-y-6 px-6 py-8 xl:grid-cols-6">
+        <div className="mx-auto grid max-w-7xl grid-cols-3 gap-x-8 gap-y-6 px-6 py-8">
           {GRUPOS_CATEGORIAS.map((grupo) => (
             <div key={grupo.titulo}>
               <p className="mb-3 font-titulo text-lg font-semibold">{grupo.titulo}</p>

@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "frutas-del-pacifico",
+    "nombre": "Frutas del Pacífico",
+    "descripcion": "Borojó, chontaduro, arazá y otras frutas frescas de la selva chocoana."
+  },
+  {
+    "slug": "pulpas-y-jugos",
+    "nombre": "Pulpas y jugos",
+    "descripcion": "Pulpas congeladas y jugos listos para tomar, sin conservantes."
+  },
+  {
+    "slug": "despensa-natural",
+    "nombre": "Despensa natural",
+    "descripcion": "Harinas, miel, cacao y deshidratados para la cocina de todos los días."
+  },
+  {
+    "slug": "dulces-y-conservas",
+    "nombre": "Dulces y conservas",
+    "descripcion": "Mermeladas, bocadillos y cocadas hechos con recetas de la región."
+  },
+  {
+    "slug": "bebidas-tradicionales",
+    "nombre": "Bebidas tradicionales",
+    "descripcion": "Café, chocolate y aromáticas para compartir en familia."
+  },
+  {
+    "slug": "cosmetica-natural",
+    "nombre": "Cosmética natural",
+    "descripcion": "Jabones, aceites y cremas artesanales con ingredientes del Pacífico."
+  },
+  {
+    "slug": "regalos-y-kits",
+    "nombre": "Regalos y kits",
+    "descripcion": "Cajas y canastas armadas para regalar un pedacito del Chocó."
+  }
+]

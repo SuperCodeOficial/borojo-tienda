@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { botonSecundario } from "@/componentes/ui/clases";
 import { EstadoVacio } from "@/componentes/ui/EstadoVacio";
-import { obtenerCategorias, obtenerProductos } from "@/lib/api/dummyjson";
-import { traducirCategorias } from "@/lib/categorias";
+import { obtenerProductos } from "@/lib/datos/productos";
+import { CATEGORIAS_ALFABETICAS as categorias } from "@/lib/categorias";
 import { consultarCatalogo } from "@/lib/catalogo/filtrar";
 import {
   crearUrlCatalogo,
@@ -23,11 +23,7 @@ import { ResumenResultados } from "./ResumenResultados";
  */
 export async function Catalogo({ parametros }: { parametros: Promise<ParametrosUrl> }) {
   const filtros = leerFiltros(await parametros);
-  const [productos, categoriasApi] = await Promise.all([
-    obtenerProductos(),
-    obtenerCategorias(),
-  ]);
-  const categorias = traducirCategorias(categoriasApi);
+  const productos = await obtenerProductos();
   const resultado = consultarCatalogo(productos, filtros);
 
   let contenido;
@@ -43,7 +39,7 @@ export async function Catalogo({ parametros }: { parametros: Promise<ParametrosU
       >
         <p>
           Prueba con otra palabra, revisa la ortografía o amplía el rango de
-          precio. Los nombres de los productos están en inglés.
+          precio.
         </p>
       </EstadoVacio>
     );

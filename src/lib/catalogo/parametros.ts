@@ -2,7 +2,7 @@ import { z } from "zod";
 
 /**
  * Filtros del catálogo guardados en la URL:
- * /productos?q=crema&categoria=beauty&min=10&max=50&orden=precio-asc&pagina=2
+ * /productos?q=borojo&categoria=pulpas-y-jugos&min=10000&max=30000&orden=precio-asc&pagina=2
  *
  * Los valores inválidos se ignoran (se usa el valor por defecto) en lugar de
  * mostrar un error: la URL la puede escribir cualquiera.
@@ -50,13 +50,17 @@ export const FILTROS_POR_DEFECTO: Filtros = {
 
 export type ParametrosUrl = Record<string, string | string[] | undefined>;
 
+/**
+ * Precio en pesos: solo cuentan los dígitos, así «15.000», «$ 15 000» y
+ * «15000» valen lo mismo. Sin dígitos → sin filtro.
+ */
 const precioOpcional = z
-  .preprocess(
-    (valor) =>
-      typeof valor === "string" && valor.trim() !== ""
-        ? Number(valor.replace(",", "."))
-        : null,
-    z.number().nonnegative().max(1_000_000).nullable(),
+  .preprocess((valor) => {
+    if (typeof valor !== "string") return null;
+    const digitos = valor.replace(/\D/g, "");
+    return digitos === "" ? null : Number(digitos);
+  },
+    z.number().nonnegative().max(100_000_000).nullable(),
   )
   .catch(null);
 
@@ -116,4 +120,9 @@ export function hayFiltrosActivos(filtros: Filtros): boolean {
   return Boolean(
     filtros.q || filtros.categoria || filtros.min !== null || filtros.max !== null,
   );
+}
+
+/** URL de la página de detalle de un producto. */
+export function rutaProducto(slug: string): string {
+  return `${RUTA_CATALOGO}/${slug}`;
 }
