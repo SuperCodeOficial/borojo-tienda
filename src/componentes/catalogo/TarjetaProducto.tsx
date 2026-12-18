@@ -1,8 +1,12 @@
 import Image from "next/image";
+import Link from "next/link";
+import { BotonAgregarRapido } from "@/componentes/carrito/BotonAgregarRapido";
 import { Estrellas } from "@/componentes/ui/Estrellas";
 import { Precio } from "@/componentes/ui/Precio";
-import type { Producto } from "@/lib/api/dummyjson";
+import type { Producto } from "@/lib/datos/esquemas";
+import { aProductoCarrito } from "@/lib/carrito/calculos";
 import { descuentoVisible, precioAnterior } from "@/lib/catalogo/filtrar";
+import { rutaProducto } from "@/lib/catalogo/parametros";
 import { nombreCategoria } from "@/lib/categorias";
 import { formatearPrecio } from "@/lib/formato";
 
@@ -21,15 +25,15 @@ export function TarjetaProducto({
   const descuento = descuentoVisible(producto);
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-naranja-200 bg-superficie shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-naranja-200 bg-superficie shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-naranja-700 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <div className="relative aspect-square overflow-hidden bg-naranja-100/50">
         {/* alt vacío: el nombre del producto ya está en el título de la tarjeta. */}
         <Image
-          src={producto.thumbnail}
+          src={producto.imagen}
           alt=""
           fill
           sizes="(min-width: 1280px) 230px, (min-width: 1024px) 30vw, (min-width: 640px) 33vw, 50vw"
-          className="object-contain p-4 transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
+          className="object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
           loading={prioritaria ? "eager" : "lazy"}
         />
         <div className="absolute top-3 left-3 flex flex-col items-start gap-1.5">
@@ -53,23 +57,32 @@ export function TarjetaProducto({
 
       <div className="flex flex-1 flex-col gap-1 p-4">
         <p className="text-xs font-semibold tracking-wide text-borojo-600 uppercase">
-          {nombreCategoria(producto.category)}
+          {nombreCategoria(producto.categoria)}
         </p>
-        <h3 className="line-clamp-2 leading-snug font-semibold">{producto.title}</h3>
-        {producto.brand && <p className="text-sm text-borojo-600">{producto.brand}</p>}
+        <h3 className="line-clamp-2 leading-snug font-semibold">
+          {/* El enlace cubre toda la tarjeta con ::after; el botón «Agregar» queda por encima. */}
+          <Link
+            href={rutaProducto(producto.slug)}
+            className="after:absolute after:inset-0 hover:text-naranja-700 focus-visible:outline-none"
+          >
+            {producto.nombre}
+          </Link>
+        </h3>
+        <p className="text-sm text-borojo-600">{producto.presentacion}</p>
 
         <div className="mt-auto flex items-end justify-between gap-2 pt-3">
           <div className="flex flex-col">
             {descuento && (
               <span className="text-sm text-borojo-600 line-through">
                 <span className="sr-only">Antes: </span>
-                {formatearPrecio(precioAnterior(producto.price, producto.discountPercentage))}
+                {formatearPrecio(precioAnterior(producto.precio, producto.descuento))}
               </span>
             )}
-            <Precio valor={producto.price} className="text-lg" />
+            <Precio valor={producto.precio} className="text-lg" />
           </div>
-          <Estrellas valor={producto.rating} />
+          <Estrellas valor={producto.valoracion} />
         </div>
+        <BotonAgregarRapido producto={aProductoCarrito(producto)} />
       </div>
     </article>
   );

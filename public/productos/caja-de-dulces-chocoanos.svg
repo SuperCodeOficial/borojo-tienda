@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Caja de dulces chocoanos (imagen provisional)">
+  <defs>
+    <radialGradient id="fondo" cx="50%" cy="40%" r="75%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f0e1db"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#fondo)"/>
+  <circle cx="400" cy="420" r="300" fill="#e1c2b8" opacity=".5"/>
+  <ellipse cx="400" cy="655" rx="230" ry="26" fill="#5b2c1a" opacity=".12"/>
+  
+      <rect x="190" y="320" width="420" height="300" rx="16" fill="#9a3412" stroke="#6c240d" stroke-width="6"/>
+      <rect x="170" y="270" width="460" height="80" rx="14" fill="#a95236" stroke="#6c240d" stroke-width="6"/>
+      <rect x="380" y="270" width="40" height="350" fill="#f97316"/>
+      <path d="M400 270 q-110 -110 -130 -30 q-10 40 130 30z M400 270 q110 -110 130 -30 q10 40 -130 30z" fill="#f97316" stroke="#bb5611" stroke-width="5"/>
+      <rect x="250" y="425" width="300" height="130" rx="18" fill="#fff7ed"/><text x="400" y="483.7" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="28" fill="#5b2c1a">Caja de dulces</text><text x="400" y="515.9" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="28" fill="#5b2c1a">chocoanos</text>
+  <text x="400" y="772" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" letter-spacing="3" fill="#5b2c1a" opacity=".55">IMAGEN PROVISIONAL · BOROJÓ</text>
+</svg>

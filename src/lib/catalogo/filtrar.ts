@@ -1,4 +1,4 @@
-import type { Producto } from "@/lib/api/dummyjson";
+import type { Producto } from "@/lib/datos/esquemas";
 import { nombreCategoria } from "@/lib/categorias";
 import type { Filtros, Orden } from "./parametros";
 
@@ -20,11 +20,13 @@ export function normalizar(texto: string): string {
 function textoBuscable(producto: Producto): string {
   return normalizar(
     [
-      producto.title,
-      producto.brand ?? "",
-      producto.category,
-      nombreCategoria(producto.category),
-      producto.description,
+      producto.nombre,
+      producto.presentacion,
+      producto.origen,
+      producto.etiquetas.join(" "),
+      producto.categoria,
+      nombreCategoria(producto.categoria),
+      producto.descripcion,
     ].join(" "),
   );
 }
@@ -40,9 +42,9 @@ export function filtrarProductos(
   const terminos = terminosDeBusqueda(filtros.q);
 
   return productos.filter((producto) => {
-    if (filtros.categoria && producto.category !== filtros.categoria) return false;
-    if (filtros.min !== null && producto.price < filtros.min) return false;
-    if (filtros.max !== null && producto.price > filtros.max) return false;
+    if (filtros.categoria && producto.categoria !== filtros.categoria) return false;
+    if (filtros.min !== null && producto.precio < filtros.min) return false;
+    if (filtros.max !== null && producto.precio > filtros.max) return false;
     if (terminos.length > 0) {
       const texto = textoBuscable(producto);
       return terminos.every((termino) => texto.includes(termino));
@@ -53,7 +55,7 @@ export function filtrarProductos(
 
 /** Cuántos términos aparecen en el título: lo usa el orden por relevancia. */
 function puntuacionTitulo(producto: Producto, terminos: string[]): number {
-  const titulo = normalizar(producto.title);
+  const titulo = normalizar(producto.nombre);
   return terminos.filter((termino) => titulo.includes(termino)).length;
 }
 
@@ -65,15 +67,15 @@ export function ordenarProductos(
   // `toSorted` no modifica la lista original y el orden es estable.
   switch (orden) {
     case "precio-asc":
-      return productos.toSorted((a, b) => a.price - b.price);
+      return productos.toSorted((a, b) => a.precio - b.precio);
     case "precio-desc":
-      return productos.toSorted((a, b) => b.price - a.price);
+      return productos.toSorted((a, b) => b.precio - a.precio);
     case "valoracion":
-      return productos.toSorted((a, b) => b.rating - a.rating);
+      return productos.toSorted((a, b) => b.valoracion - a.valoracion || b.resenas - a.resenas);
     case "descuento":
-      return productos.toSorted((a, b) => b.discountPercentage - a.discountPercentage);
+      return productos.toSorted((a, b) => b.descuento - a.descuento);
     case "nombre":
-      return productos.toSorted((a, b) => a.title.localeCompare(b.title, "es"));
+      return productos.toSorted((a, b) => a.nombre.localeCompare(b.nombre, "es"));
     case "relevancia": {
       const terminos = terminosDeBusqueda(q);
       if (terminos.length === 0) return productos;
@@ -115,22 +117,25 @@ export function paginar<T>(
 }
 
 /** Descuento entero a mostrar en la etiqueta; por debajo del mínimo no se anuncia. */
-export function descuentoVisible(producto: Producto, minimo = 10): number | null {
-  const descuento = Math.round(producto.discountPercentage);
+export function descuentoVisible(producto: Producto, minimo = 1): number | null {
+  const descuento = Math.round(producto.descuento);
   return descuento >= minimo ? descuento : null;
 }
 
 /**
- * Precio «antes» a partir del precio actual y el % de descuento de DummyJSON.
- * Ej.: 85 con 15 % → 100.
+ * Precio «antes» a partir del precio actual y el % de descuento,
+ * redondeado a centenas de peso. Ej.: 17 000 con 15 % → 20 000.
  */
 export function precioAnterior(precio: number, descuento: number): number {
-  return Math.round((precio / (1 - descuento / 100)) * 100) / 100;
+  return Math.round(precio / (1 - descuento / 100) / 100) * 100;
 }
 
-/** Los N productos con más descuento (portada: «Ofertas del día»). */
+/** Los N productos en oferta con más descuento (portada: «Ofertas del día»). */
 export function mejoresOfertas(productos: Producto[], cantidad = 8): Producto[] {
-  return ordenarProductos(productos, "descuento").slice(0, cantidad);
+  return ordenarProductos(
+    productos.filter((p) => p.descuento > 0 && p.stock > 0),
+    "descuento",
+  ).slice(0, cantidad);
 }
 
 /** Los N productos mejor valorados con existencias. */
@@ -145,7 +150,7 @@ export function mejorValorados(productos: Producto[], cantidad = 8): Producto[] 
 export function fotoPorCategoria(productos: Producto[]): Map<string, string> {
   const fotos = new Map<string, string>();
   for (const producto of productos) {
-    if (!fotos.has(producto.category)) fotos.set(producto.category, producto.thumbnail);
+    if (!fotos.has(producto.categoria)) fotos.set(producto.categoria, producto.imagen);
   }
   return fotos;
 }

@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { IconoAyuda, IconoCarrito } from "@/componentes/ui/iconos";
+import { IndicadorCarrito } from "@/componentes/carrito/IndicadorCarrito";
+import { IconoAyuda } from "@/componentes/ui/iconos";
 import { ENLACES_PRINCIPALES } from "@/lib/navegacion";
+import { ENVIO_GRATIS_DESDE, formatearPrecio } from "@/lib/formato";
 import { BuscadorEncabezado } from "./BuscadorEncabezado";
 import { Logo } from "./Logo";
 import { MenuCategorias } from "./MenuCategorias";
@@ -23,23 +25,7 @@ export function Encabezado() {
             <IconoAyuda />
             Ayuda
           </Link>
-          {/* El contador se conectará al carrito real en la fase 3. */}
-          <Link
-            href="/carrito"
-            className="relative inline-flex items-center gap-2 rounded-full px-3 py-2 font-semibold hover:bg-naranja-100"
-          >
-            <span className="relative">
-              <IconoCarrito />
-              <span
-                aria-hidden="true"
-                className="absolute -top-2 -right-2 grid size-5 place-items-center rounded-full bg-naranja-700 text-xs font-bold text-white"
-              >
-                0
-              </span>
-            </span>
-            <span className="hidden sm:inline">Carrito</span>
-            <span className="sr-only">(0 productos)</span>
-          </Link>
+          <IndicadorCarrito />
         </div>
       </div>
 
@@ -65,7 +51,7 @@ export function Encabezado() {
             ))}
           </ul>
           <p className="ml-auto flex items-center text-sm text-naranja-200">
-            Envío gratis desde US$ 50
+            Envío gratis desde {formatearPrecio(ENVIO_GRATIS_DESDE)}
           </p>
         </div>
       </nav>

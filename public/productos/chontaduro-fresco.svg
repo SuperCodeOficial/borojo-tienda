@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Chontaduro fresco (imagen provisional)">
+  <defs>
+    <radialGradient id="fondo" cx="50%" cy="40%" r="75%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f9e4db"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#fondo)"/>
+  <circle cx="400" cy="420" r="300" fill="#f4c8b7" opacity=".5"/>
+  <ellipse cx="400" cy="655" rx="230" ry="26" fill="#5b2c1a" opacity=".12"/>
+  
+      <path d="M420 200 q-20 80 0 150" stroke="#4d7c0f" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <circle cx="330" cy="360" r="52" fill="#d9480f" stroke="#98320b" stroke-width="5"/><circle cx="314" cy="342" r="12" fill="#ffffff" opacity=".3"/><circle cx="420" cy="340" r="52" fill="#d9480f" stroke="#98320b" stroke-width="5"/><circle cx="404" cy="322" r="12" fill="#ffffff" opacity=".3"/><circle cx="510" cy="370" r="52" fill="#d9480f" stroke="#98320b" stroke-width="5"/><circle cx="494" cy="352" r="12" fill="#ffffff" opacity=".3"/><circle cx="290" cy="450" r="52" fill="#d9480f" stroke="#98320b" stroke-width="5"/><circle cx="274" cy="432" r="12" fill="#ffffff" opacity=".3"/><circle cx="380" cy="440" r="52" fill="#d9480f" stroke="#98320b" stroke-width="5"/><circle cx="364" cy="422" r="12" fill="#ffffff" opacity=".3"/><circle cx="470" cy="450" r="52" fill="#d9480f" stroke="#98320b" stroke-width="5"/><circle cx="454" cy="432" r="12" fill="#ffffff" opacity=".3"/><circle cx="550" cy="460" r="52" fill="#d9480f" stroke="#98320b" stroke-width="5"/><circle cx="534" cy="442" r="12" fill="#ffffff" opacity=".3"/><circle cx="340" cy="530" r="52" fill="#d9480f" stroke="#98320b" stroke-width="5"/><circle cx="324" cy="512" r="12" fill="#ffffff" opacity=".3"/><circle cx="430" cy="530" r="52" fill="#d9480f" stroke="#98320b" stroke-width="5"/><circle cx="414" cy="512" r="12" fill="#ffffff" opacity=".3"/><circle cx="510" cy="540" r="52" fill="#d9480f" stroke="#98320b" stroke-width="5"/><circle cx="494" cy="522" r="12" fill="#ffffff" opacity=".3"/>
+      <rect x="190" y="655" width="420" height="70" rx="35" fill="#fff7ed"/><text x="400" y="701.9" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="34" fill="#5b2c1a">Chontaduro fresco</text>
+  <text x="400" y="772" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" letter-spacing="3" fill="#5b2c1a" opacity=".55">IMAGEN PROVISIONAL · BOROJÓ</text>
+</svg>

@@ -70,7 +70,7 @@ export function PanelFiltros({
             type="search"
             defaultValue={filtros.q}
             maxLength={80}
-            placeholder="Ej.: celulares, perfume, iPhone…"
+            placeholder="Ej.: borojó, miel, jabón…"
             className={campo}
           />
         </div>
@@ -96,7 +96,7 @@ export function PanelFiltros({
         </div>
 
         <fieldset>
-          <legend className={etiqueta}>Precio (USD)</legend>
+          <legend className={etiqueta}>Precio (pesos)</legend>
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label htmlFor="filtro-min" className="mb-1 block text-sm">
@@ -106,7 +106,7 @@ export function PanelFiltros({
                 id="filtro-min"
                 name="min"
                 type="number"
-                inputMode="decimal"
+                inputMode="numeric"
                 min={0}
                 step="any"
                 defaultValue={filtros.min ?? ""}
@@ -122,7 +122,7 @@ export function PanelFiltros({
                 id="filtro-max"
                 name="max"
                 type="number"
-                inputMode="decimal"
+                inputMode="numeric"
                 min={0}
                 step="any"
                 defaultValue={filtros.max ?? ""}

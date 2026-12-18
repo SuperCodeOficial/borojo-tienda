@@ -1,28 +1,18 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { botonPrimario } from "@/componentes/ui/clases";
-import { EstadoVacio } from "@/componentes/ui/EstadoVacio";
-import { crearUrlCatalogo } from "@/lib/catalogo/parametros";
+import { VistaCarrito } from "@/componentes/carrito/VistaCarrito";
+import { PasosPedido } from "@/componentes/pedido/PasosPedido";
 
 export const metadata: Metadata = {
   title: "Carrito",
 };
 
-/** Estado vacío del carrito. La fase 3 lo conectará al carrito guardado en el navegador. */
+/** El carrito vive en el navegador (localStorage): la página es un cascarón estático. */
 export default function Carrito() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <PasosPedido actual="carrito" />
       <h1 className="mb-8 font-titulo text-4xl font-semibold">Tu carrito</h1>
-      <EstadoVacio
-        titulo="Tu carrito está vacío"
-        accion={
-          <Link href={crearUrlCatalogo({ orden: "descuento" })} className={botonPrimario}>
-            Ver las ofertas
-          </Link>
-        }
-      >
-        <p>Explora el catálogo y aprovecha los descuentos de la semana.</p>
-      </EstadoVacio>
+      <VistaCarrito />
     </div>
   );
 }

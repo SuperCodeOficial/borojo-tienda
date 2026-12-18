@@ -3,16 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
-  images: {
-    // Fotos de productos de DummyJSON.
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "cdn.dummyjson.com",
-        pathname: "/product-images/**",
-      },
-    ],
-  },
+  // Las imágenes de productos están en /public/productos (SVG locales):
+  // no hace falta permitir dominios externos.
   turbopack: {
     rules: {
       "*.css": {
