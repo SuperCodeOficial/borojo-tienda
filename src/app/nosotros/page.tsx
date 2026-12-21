@@ -29,7 +29,7 @@ const PREGUNTAS = [
     id: "pagos",
     pregunta: "¿Qué medios de pago aceptan?",
     respuesta:
-      "El pago de esta tienda es simulado: el formulario valida los datos pero no cobra nada ni guarda información. Nunca escribas datos reales de tarjetas.",
+      "El pago es simulado: puedes elegir pago contra entrega o una de las tarjetas de prueba que aparecen en la página de pago (una de ellas se rechaza a propósito). El formulario no acepta tarjetas reales, no cobra nada y solo los últimos 4 dígitos llegan al servidor.",
   },
   {
     id: "privacidad",

@@ -3,6 +3,7 @@ import { z } from "zod";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { limitarCantidad, type ItemCarrito, type ProductoCarrito } from "./calculos";
+import { esquemaItemCarrito } from "./esquemas";
 
 /**
  * Carrito guardado en localStorage con Zustand.
@@ -24,19 +25,7 @@ interface EstadoCarrito {
   vaciar: () => void;
 }
 
-const esquemaItem = z.object({
-  id: z.number().int().positive(),
-  slug: z.string(),
-  nombre: z.string(),
-  precio: z.number().nonnegative(),
-  descuento: z.number().min(0).max(90),
-  imagen: z.string(),
-  presentacion: z.string(),
-  stock: z.number().int().nonnegative(),
-  cantidad: z.number().int().positive(),
-});
-
-const esquemaGuardado = z.object({ items: z.array(esquemaItem) });
+const esquemaGuardado = z.object({ items: z.array(esquemaItemCarrito) });
 
 export const CLAVE_CARRITO = "borojo-carrito";
 

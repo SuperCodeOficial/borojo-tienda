@@ -4,7 +4,7 @@ const PASOS = [
   { clave: "carrito", texto: "Carrito", href: "/carrito" },
   { clave: "envio", texto: "Envío", href: "/pedido/envio" },
   { clave: "revision", texto: "Revisión", href: "/pedido/revision" },
-  { clave: "pago", texto: "Pago", href: null },
+  { clave: "pago", texto: "Pago", href: "/pedido/pago" },
 ] as const;
 
 type Paso = (typeof PASOS)[number]["clave"];
