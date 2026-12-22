@@ -4,6 +4,7 @@ import { HidratarTiendas } from "@/componentes/carrito/HidratarTiendas";
 import { AvisoDemo } from "@/componentes/diseno/AvisoDemo";
 import { Encabezado } from "@/componentes/diseno/Encabezado";
 import { PiePagina } from "@/componentes/diseno/PiePagina";
+import { LEMA, NOMBRE_TIENDA } from "@/lib/marca";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -18,11 +19,11 @@ const nunitoSans = Nunito_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "Borojó · Lo bueno, con sabor a Pacífico",
-    template: "%s · Borojó",
+    default: `${NOMBRE_TIENDA} · ${LEMA}`,
+    template: `%s · ${NOMBRE_TIENDA}`,
   },
   description:
-    "Borojó es una tienda en línea de demostración: catálogo, búsqueda, filtros y carrito. Los productos y los pagos son ficticios.",
+    `${NOMBRE_TIENDA} es una tienda en línea de demostración: catálogo, búsqueda, filtros y carrito. Los productos y los pagos son ficticios.`,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

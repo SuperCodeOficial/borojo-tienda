@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NOMBRE_TIENDA } from "@/lib/marca";
 
 /** Fruto de borojó estilizado: redondo, café, con hoja naranja. */
 export function IconoBorojo({ className = "size-8" }: { className?: string }) {
@@ -15,10 +16,10 @@ export function Logo() {
   return (
     <Link
       href="/"
-      className="flex items-center gap-2 rounded-md font-titulo text-2xl font-semibold tracking-tight"
+      className="flex shrink-0 items-center gap-2 rounded-md font-titulo text-xl font-semibold tracking-tight whitespace-nowrap sm:text-2xl"
     >
       <IconoBorojo />
-      <span>Borojó</span>
+      <span>{NOMBRE_TIENDA}</span>
     </Link>
   );
 }

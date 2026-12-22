@@ -90,8 +90,8 @@ export function procesarPedido(
   };
 }
 
-/** «BJ-20261218-7F3A9C»: fecha y 6 caracteres aleatorios. */
+/** «TB-20261218-7F3A9C» (TB = Tío Borojó): fecha y 6 caracteres aleatorios. */
 export function crearNumeroPedido(fecha: Date, aleatorio: string): string {
   const dia = fecha.toISOString().slice(0, 10).replaceAll("-", "");
-  return `BJ-${dia}-${aleatorio.replace(/-/g, "").slice(0, 6).toUpperCase()}`;
+  return `TB-${dia}-${aleatorio.replace(/-/g, "").slice(0, 6).toUpperCase()}`;
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { crearUrlCatalogo } from "@/lib/catalogo/parametros";
+import { LEMA, NOMBRE_TIENDA } from "@/lib/marca";
 import { IconoBorojo } from "./Logo";
 
 const COLUMNAS = [
@@ -24,7 +25,7 @@ const COLUMNAS = [
     ],
   },
   {
-    titulo: "Borojó",
+    titulo: NOMBRE_TIENDA,
     enlaces: [
       { texto: "Nuestra historia", href: "/nosotros" },
       { texto: "Créditos de las fotos", href: "/nosotros#creditos" },
@@ -43,10 +44,10 @@ export function PiePagina() {
             <span className="grid size-11 place-items-center rounded-full bg-crema">
               <IconoBorojo className="size-8" />
             </span>
-            Borojó
+            {NOMBRE_TIENDA}
           </p>
           <p className="mt-3 font-titulo text-lg text-naranja-200">
-            Lo bueno, con sabor a Pacífico
+            {LEMA}
           </p>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-naranja-100">
             Tienda en línea de demostración inspirada en Quibdó y el Chocó. Los
@@ -72,7 +73,7 @@ export function PiePagina() {
 
       <div className="border-t border-white/15">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-sm text-naranja-100 sm:flex-row sm:justify-between sm:px-6">
-          <p>© 2026 Borojó · Proyecto de portafolio de Maximino Rentería.</p>
+          <p>© 2026 {NOMBRE_TIENDA} · Proyecto de portafolio de Maximino Rentería.</p>
           <p>
             Productos ficticios con imágenes provisionales.{" "}
             <Link href="/nosotros#creditos" className="font-semibold underline underline-offset-2 hover:text-white">

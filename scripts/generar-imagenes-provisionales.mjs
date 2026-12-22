@@ -69,7 +69,7 @@ const ESTILO = {
   "kit-desayuno-del-pacifico": { color: "#c2410c" },
   "caja-de-dulces-chocoanos": { color: "#9a3412" },
   "kit-de-cuidado-natural": { color: "#3f6212" },
-  "canasta-borojo-para-compartir": { color: "#8b5a2b", forma: "canasta" },
+  "canasta-del-tio-borojo": { color: "#8b5a2b", forma: "canasta" },
 };
 
 // --- utilidades de color y texto -------------------------------------------
@@ -275,7 +275,7 @@ function crearSvg(producto) {
   <circle cx="400" cy="420" r="300" fill="${aclarar(estilo.color, 0.7)}" opacity=".5"/>
   <ellipse cx="400" cy="655" rx="230" ry="26" fill="${MARCA.cafe}" opacity=".12"/>
   ${dibujar({ color: estilo.color, nombre: producto.nombre })}
-  <text x="400" y="772" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" letter-spacing="3" fill="${MARCA.cafe}" opacity=".55">IMAGEN PROVISIONAL · BOROJÓ</text>
+  <text x="400" y="772" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" letter-spacing="3" fill="${MARCA.cafe}" opacity=".55">IMAGEN PROVISIONAL · EL TÍO BOROJÓ</text>
 </svg>
 `;
 }

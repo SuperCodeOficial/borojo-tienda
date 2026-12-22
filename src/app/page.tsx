@@ -7,6 +7,7 @@ import { SliderPacifico, type Diapositiva } from "@/componentes/inicio/SliderPac
 import { crearUrlCatalogo } from "@/lib/catalogo/parametros";
 import { ENVIO_GRATIS_DESDE, formatearPrecio } from "@/lib/formato";
 import { FOTOS } from "@/lib/fotos";
+import { NOMBRE_TIENDA } from "@/lib/marca";
 
 const DIAPOSITIVAS: Diapositiva[] = [
   {
@@ -44,7 +45,7 @@ const DIAPOSITIVAS: Diapositiva[] = [
 export default function Inicio() {
   return (
     <>
-      <h1 className="sr-only">Borojó, tienda en línea con sabor a Pacífico</h1>
+      <h1 className="sr-only">{NOMBRE_TIENDA}, tienda en línea con sabor a Pacífico</h1>
       <SliderPacifico diapositivas={DIAPOSITIVAS} />
       <FranjaBeneficios />
       <ErrorCatalogo>

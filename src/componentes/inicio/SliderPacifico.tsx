@@ -72,7 +72,7 @@ export function SliderPacifico({ diapositivas }: { diapositivas: Diapositiva[] }
   return (
     <section
       aria-roledescription="carrusel"
-      aria-label="Destacados de Borojó"
+      aria-label="Destacados de El Tío Borojó"
       className="relative overflow-hidden bg-borojo-950"
       onMouseEnter={() => setPausaTemporal(true)}
       onMouseLeave={() => setPausaTemporal(false)}
