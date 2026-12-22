@@ -352,9 +352,10 @@ function FormularioTarjeta({
                     type="button"
                     onClick={() => usarTarjeta(tarjeta.numero)}
                     disabled={procesando}
+                    aria-label={`Usar la tarjeta ${tarjeta.marca} ${tarjeta.resultado}`}
                     className="rounded-full px-3 py-1 font-semibold text-naranja-700 hover:bg-naranja-100"
                   >
-                    Usar<span className="sr-only"> la tarjeta {tarjeta.marca} {tarjeta.resultado}</span>
+                    Usar
                   </button>
                 </td>
               </tr>
