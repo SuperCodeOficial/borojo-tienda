@@ -44,6 +44,8 @@ function usePrefiereMenosMovimiento() {
  * - Botón de pausa visible (WCAG 2.2.2) y pausa al pasar el ratón o enfocar.
  * - Diapositivas ocultas con `inert`: no se pueden enfocar ni las lee el lector.
  * - Se puede deslizar con el dedo.
+ * - Solo descarga la foto visible; la siguiente, cuando la primera ya cargó.
+ *   Así la primera foto no compite por la red (mejor LCP en celulares).
  */
 export function SliderPacifico({ diapositivas }: { diapositivas: Diapositiva[] }) {
   const total = diapositivas.length;
@@ -53,6 +55,14 @@ export function SliderPacifico({ diapositivas }: { diapositivas: Diapositiva[] }
   const [pausaTemporal, setPausaTemporal] = useState(false);
   const menosMovimiento = usePrefiereMenosMovimiento();
   const inicioToque = useRef<number | null>(null);
+
+  // Fotos que ya se pidieron (la lista solo crece, para no recargar al volver).
+  const [vistas, setVistas] = useState<ReadonlySet<number>>(() => new Set([0]));
+  const [primeraCargada, setPrimeraCargada] = useState(false);
+  if (!vistas.has(actual)) setVistas(new Set([...vistas, actual]));
+  const siguiente = (actual + 1) % total;
+  const debeCargar = (indice: number) =>
+    vistas.has(indice) || (primeraCargada && indice === siguiente);
 
   const reproduciendo =
     preferencia === "reproducir" || (preferencia === "auto" && !menosMovimiento);
@@ -106,15 +116,18 @@ export function SliderPacifico({ diapositivas }: { diapositivas: Diapositiva[] }
               inert={!visible}
               className={`absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none ${visible ? "opacity-100" : "opacity-0"}`}
             >
-              <Image
-                src={diapositiva.foto.imagen}
-                alt={diapositiva.foto.alt}
-                fill
-                sizes="100vw"
-                placeholder="blur"
-                preload={indice === 0}
-                className={`object-cover transition-transform duration-7000 ease-out motion-reduce:transition-none ${visible ? "scale-105" : "scale-100"}`}
-              />
+              {debeCargar(indice) && (
+                <Image
+                  src={diapositiva.foto.imagen}
+                  alt={diapositiva.foto.alt}
+                  fill
+                  sizes="100vw"
+                  placeholder="blur"
+                  preload={indice === 0}
+                  onLoad={indice === 0 ? () => setPrimeraCargada(true) : undefined}
+                  className={`object-cover transition-transform duration-7000 ease-out motion-reduce:transition-none ${visible ? "scale-105" : "scale-100"}`}
+                />
+              )}
               <div className="absolute inset-0 bg-linear-to-r from-borojo-950/90 via-borojo-950/60 to-borojo-950/5" />
 
               <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-center px-4 pb-16 sm:px-6">
@@ -159,7 +172,7 @@ export function SliderPacifico({ diapositivas }: { diapositivas: Diapositiva[] }
                   aria-label={`Ir a la diapositiva ${indice + 1}: ${diapositiva.titulo}`}
                   aria-current={indice === actual ? "true" : undefined}
                   onClick={() => ir(indice)}
-                  className="group flex h-11 items-center px-1.5"
+                  className="group flex h-11 min-w-7 items-center justify-center px-1.5"
                 >
                   <span
                     className={`block h-2 rounded-full transition-all motion-reduce:transition-none ${indice === actual ? "w-8 bg-naranja-500" : "w-2 bg-white/70 group-hover:bg-white"}`}
