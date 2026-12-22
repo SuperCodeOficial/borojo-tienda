@@ -11,7 +11,7 @@ import { IconoCamion, IconoDevolucion, IconoEscudo } from "@/componentes/ui/icon
 import { Precio } from "@/componentes/ui/Precio";
 import { aProductoCarrito } from "@/lib/carrito/calculos";
 import { descuentoVisible, precioAnterior } from "@/lib/catalogo/filtrar";
-import { crearUrlCatalogo, RUTA_CATALOGO } from "@/lib/catalogo/parametros";
+import { crearUrlCatalogo, RUTA_CATALOGO, rutaProducto } from "@/lib/catalogo/parametros";
 import { nombreCategoria } from "@/lib/categorias";
 import {
   obtenerProductoPorSlug,
@@ -19,6 +19,7 @@ import {
   obtenerRelacionados,
 } from "@/lib/datos/productos";
 import { ENVIO_GRATIS_DESDE, formatearPrecio } from "@/lib/formato";
+import { NOMBRE_TIENDA } from "@/lib/marca";
 
 const POCAS_UNIDADES = 10;
 
@@ -37,6 +38,15 @@ export async function generateMetadata({
   return {
     title: producto.nombre,
     description: producto.descripcion,
+    alternates: { canonical: rutaProducto(producto.slug) },
+    openGraph: {
+      type: "website",
+      locale: "es_CO",
+      siteName: NOMBRE_TIENDA,
+      url: rutaProducto(producto.slug),
+      title: producto.nombre,
+      description: producto.descripcion,
+    },
   };
 }
 

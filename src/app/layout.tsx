@@ -5,6 +5,7 @@ import { AvisoDemo } from "@/componentes/diseno/AvisoDemo";
 import { Encabezado } from "@/componentes/diseno/Encabezado";
 import { PiePagina } from "@/componentes/diseno/PiePagina";
 import { LEMA, NOMBRE_TIENDA } from "@/lib/marca";
+import { URL_SITIO } from "@/lib/sitio";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -17,13 +18,23 @@ const nunitoSans = Nunito_Sans({
   subsets: ["latin"],
 });
 
+const DESCRIPCION = `${NOMBRE_TIENDA} es una tienda en línea de demostración: catálogo, búsqueda, filtros y carrito. Los productos y los pagos son ficticios.`;
+
 export const metadata: Metadata = {
+  metadataBase: URL_SITIO,
+  applicationName: NOMBRE_TIENDA,
   title: {
     default: `${NOMBRE_TIENDA} · ${LEMA}`,
     template: `%s · ${NOMBRE_TIENDA}`,
   },
-  description:
-    `${NOMBRE_TIENDA} es una tienda en línea de demostración: catálogo, búsqueda, filtros y carrito. Los productos y los pagos son ficticios.`,
+  description: DESCRIPCION,
+  openGraph: {
+    type: "website",
+    locale: "es_CO",
+    siteName: NOMBRE_TIENDA,
+    description: DESCRIPCION,
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
