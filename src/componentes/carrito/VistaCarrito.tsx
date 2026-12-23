@@ -147,10 +147,11 @@ export function VistaCarrito() {
                     <button
                       type="button"
                       onClick={() => alQuitar(item, posicion)}
+                      aria-label={`Eliminar ${item.nombre}`}
                       className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-peligro hover:bg-peligro/10"
                     >
                       <IconoBasura className="size-4" />
-                      Eliminar<span className="sr-only"> {item.nombre}</span>
+                      Eliminar
                     </button>
                   </div>
                   {item.cantidad >= maximo && (

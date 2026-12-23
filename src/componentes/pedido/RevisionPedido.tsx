@@ -70,8 +70,8 @@ export function RevisionPedido() {
             <h2 id="titulo-envio" className="font-titulo text-2xl font-semibold">
               Datos de envío
             </h2>
-            <Link href="/pedido/envio" className={enlaceEditar}>
-              Editar<span className="sr-only"> datos de envío</span>
+            <Link href="/pedido/envio" className={enlaceEditar} aria-label="Editar datos de envío">
+              Editar
             </Link>
           </div>
           <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
@@ -107,8 +107,8 @@ export function RevisionPedido() {
             <h2 id="titulo-productos" className="font-titulo text-2xl font-semibold">
               Productos ({totales.unidades})
             </h2>
-            <Link href="/carrito" className={enlaceEditar}>
-              Editar<span className="sr-only"> productos del carrito</span>
+            <Link href="/carrito" className={enlaceEditar} aria-label="Editar productos del carrito">
+              Editar
             </Link>
           </div>
           <ul className="flex flex-col divide-y divide-naranja-200">
