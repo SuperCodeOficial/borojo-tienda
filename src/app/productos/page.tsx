@@ -7,7 +7,7 @@ import { ErrorCatalogo } from "@/componentes/catalogo/ErrorCatalogo";
 export const metadata: Metadata = {
   title: "Catálogo",
   description:
-    "Busca y filtra los productos de Borojó por categoría y precio. Tienda de demostración.",
+    "Busca y filtra los productos de El Tío Borojó por categoría y precio. Tienda de demostración.",
 };
 
 export default function PaginaProductos({ searchParams }: PageProps<"/productos">) {

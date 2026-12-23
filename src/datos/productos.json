@@ -593,8 +593,8 @@
   },
   {
     "id": 38,
-    "slug": "canasta-borojo-para-compartir",
-    "nombre": "Canasta Borojó para compartir",
+    "slug": "canasta-del-tio-borojo",
+    "nombre": "Canasta del Tío Borojó",
     "descripcion": "Nuestra canasta más completa: pulpas, dulces, chocolate de mesa, miel y una tarjeta escrita a mano.",
     "categoria": "regalos-y-kits",
     "precio": 129900,
@@ -604,7 +604,7 @@
     "stock": 6,
     "presentacion": "Canasta con 8 productos",
     "origen": "Quibdó, Chocó",
-    "imagen": "/productos/canasta-borojo-para-compartir.svg",
+    "imagen": "/productos/canasta-del-tio-borojo.svg",
     "etiquetas": ["regalo", "borojó"]
   }
 ]
