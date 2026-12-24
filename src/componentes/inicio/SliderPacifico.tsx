@@ -145,7 +145,8 @@ export function SliderPacifico({ diapositivas }: { diapositivas: Diapositiva[] }
                 </Link>
               </div>
 
-              <CreditoFoto foto={diapositiva.foto} className="absolute right-4 bottom-4" />
+              {/* En celular va arriba: abajo lo tapan los controles del slider. */}
+              <CreditoFoto foto={diapositiva.foto} className="absolute top-4 right-4 sm:top-auto sm:bottom-4" />
             </div>
           );
         })}
